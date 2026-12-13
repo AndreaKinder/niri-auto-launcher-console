@@ -1,0 +1,16 @@
+// Niri configuration fragment for automatic console mode.
+// install.sh copies this to ~/.config/niri/config.d/auto-console.kdl
+// and includes it from config.kdl. Do not edit by hand unless you know
+// what you are doing.
+
+// BEGIN niri-auto-launcher-console
+// Automatic console mode: close the lid with an external display -> launcher fullscreen
+spawn-sh-at-startup "python3 \"$HOME/.config/niri/scripts/lid-watcher.py\""
+
+// The chosen launcher always opens fullscreen on the external display.
+// The app-id is substituted during installation (default: app.heronite.Heronite)
+window-rule {
+    match app-id=r#"^app\.heronite\.Heronite$"#
+    open-fullscreen true
+}
+// END niri-auto-launcher-console

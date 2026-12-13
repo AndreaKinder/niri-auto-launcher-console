@@ -1,0 +1,23 @@
+# Automatic console mode configuration for Niri.
+# Copy this file to ~/.config/niri/auto-console.conf and edit to your liking.
+
+# External video output (TV/monitor). Check with: niri msg outputs
+OUTPUT_NAME="HDMI-A-1"
+
+# Command launched when entering console mode
+LAUNCH_CMD="heronite-rs --console"
+
+# Launcher window app-id (to close it when exiting console mode)
+LAUNCH_APP_ID="app.heronite.Heronite"
+
+# Pause the idle lock (swayidle) during console mode
+PAUSE_LOCK=true
+
+# Hide the top bar (waybar) during console mode
+HIDE_BAR=true
+
+# App-ids that count as "active game" (do not interrupt; comma separated, * = wildcard)
+GAME_APP_IDS="steam_app_*,gamescope,kodi"
+
+# Lid polling interval in seconds
+SCAN_INTERVAL=0.7
