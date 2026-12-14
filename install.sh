@@ -200,7 +200,7 @@ if [ -n "${LAUNCH_BIN:-}" ]; then ok "launcher '$LAUNCH_BIN' found"; fi
 OUTPUT_NAME="HDMI-A-1"
 # niri msg outputs prints: Output "make model" (HDMI-A-1)  -> name is in parens
 if command -v niri >/dev/null 2>&1 && [ -n "${WAYLAND_DISPLAY:-}" -o -n "${XDG_SESSION_TYPE:-}" ]; then
-    DETECTED="$(niri msg outputs 2>/dev/null | grep -E '^Output ' | grep -oE '\([A-Za-z0-9-]+\)$' | tr -d '()' | grep -iv '^eDP\|^LVDS\|^DSI' | head -1 || true)"
+    DETECTED="$(niri msg outputs 2>/dev/null | grep -E '^Output ' | grep -oE '\([A-Za-z0-9-]+\)' | tr -d '()' | grep -iv '^eDP\|^LVDS\|^DSI' | head -1 || true)"
     if [ -n "$DETECTED" ]; then
         OUTPUT_NAME="$DETECTED"
     fi
@@ -256,6 +256,10 @@ ok "Configuration written to $CONF_FILE"
 info "Registering the watcher at Niri startup ..."
 mkdir -p "$NIRI_CONFIG_DIR/config.d"
 
+# Escape regex metacharacters in the app-id for the KDL raw string (backslash
+# is literal in r#"..."#, so one backslash per dot is needed)
+ESCAPED_APP_ID="${LAUNCH_APP_ID//./\\.}"
+
 cat > "$AUTO_CONSOLE_KDL" <<EOF
 // BEGIN niri-auto-launcher-console
 // Automatic console mode: close the lid with an external display -> launcher fullscreen
@@ -263,7 +267,7 @@ spawn-sh-at-startup "python3 \"$SCRIPTS_DIR/lid-watcher.py\""
 
 // Launcher always fullscreen
 window-rule {
-    match app-id=r#"^$(echo "$LAUNCH_APP_ID" | sed 's/\./\\./g')\$"#
+    match app-id=r#"^${ESCAPED_APP_ID}\$"#
     open-fullscreen true
 }
 // END niri-auto-launcher-console

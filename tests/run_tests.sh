@@ -15,3 +15,7 @@ python3 tests/test_no_sensitive_data.py -v
 echo
 echo "== Shell integration tests (lid-console.sh) =="
 bash tests/test_lid_console.sh
+
+echo
+echo "== Shell integration tests (install.sh) =="
+bash tests/test_install.sh
